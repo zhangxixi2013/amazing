@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跨星之舰 - 科幻小说</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: #e0e0e0;
+            background: #0a0a1a;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 10px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 5px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 10px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+            background: rgba(10, 15, 30, 0.85);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 180, 255, 0.4);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 200, 255, 0.3);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 200, 255, 0.5);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #4deeea;
+            text-shadow: 0 0 15px rgba(77, 238, 234, 0.7);
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: #70d6ff;
+            margin: 10px 0;
+        }
+        
+        .chapter-info {
+            font-size: 1.3rem;
+            color: #f4f4f4;
+            margin: 20px 0;
+            padding: 10px;
+            background: rgba(0, 30, 60, 0.6);
+            border-radius: 8px;
+            border-left: 4px solid #4deeea;
+        }
+        
+        .content {
+            font-size: 1.15rem;
+            text-align: justify;
+            margin: 30px 0;
+        }
+        
+        .content p {
+            margin-bottom: 25px;
+            text-indent: 2em;
+        }
+        
+        .highlight {
+            color: #ffaa00;
+            font-weight: bold;
+        }
+        
+        .dialogue {
+            color: #70d6ff;
+            font-style: italic;
+            margin-left: 2em;
+        }
+        
+        .action {
+            color: #ff70a6;
+            font-weight: 500;
+        }
+        
+        .author {
+            font-size: 1.2rem;
+            color: #4deeea;
+            text-align: right;
+            margin-top: 40px;
+            padding: 15px;
+            border-top: 1px solid rgba(0, 200, 255, 0.5);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            padding: 15px;
+            background: rgba(0, 30, 60, 0.6);
+            border-radius: 10px;
+            border: 1px solid rgba(77, 238, 234, 0.3);
+        }
+        
+        .font-controls button {
+            background: rgba(0, 50, 100, 0.7);
+            color: #4deeea;
+            border: 1px solid #4deeea;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .font-controls button:hover {
+            background: rgba(77, 238, 234, 0.2);
+            box-shadow: 0 0 10px rgba(77, 238, 234, 0.5);
+        }
+        
+        .nav-controls button {
+            background: rgba(0, 50, 100, 0.7);
+            color: #70d6ff;
+            border: 1px solid #70d6ff;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-controls button:hover {
+            background: rgba(112, 214, 255, 0.2);
+            box-shadow: 0 0 10px rgba(112, 214, 255, 0.5);
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 30, 60, 0.6);
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #4deeea, #70d6ff);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #70d6ff;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .content {
+                font-size: 1rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>跨星之舰</h1>
+            <div class="subtitle">地球失守，开启寻找新家园旅程!</div>
+            <div class="chapter-info">第二章：地球失守，开启寻找新家园旅程!</div>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="controls">
+            <div class="font-controls">
+                <button id="fontSmaller">A-</button>
+                <button id="fontReset">A</button>
+                <button id="fontLarger">A+</button>
+            </div>
+            <div class="nav-controls">
+                <button id="prevChapter">上一章</button>
+                <button id="nextChapter">下一章</button>
+            </div>
+        </div>
+        
+        <article class="content" id="novelContent">
+            <p>“是时候出击了!”隐身状态的巨型星际战舰控制室里，一个长着四条腿，有着四条手臂的外星人正得意的冷笑道，原来他就是这支外星舰队的统领——<span class="highlight">帝瓦尔</span>!!!“全体舰队，前进!”随着帝瓦尔一声令下，几万艘外星星舰全部开启隐身，直接消失……</p >
+            
+            <p>于此同时，易元帅刚驾驶《幻影号》飞船停在联合国大楼，便立刻跑进去报告情况。经过英、法、美、中、俄共同协商，同时启动地球防御措施，只见五国的总统同时按下一个按钮。下一刻，各国领土上，一座座似乎废弃的高塔突然转动，然后开始变形，逐渐变成了一座座巨型轨道炮，而位于地下的所有核导弹设施全部解除控制，等待发射。而各国的舰队指挥官也坐上各自的飞船前往地球轨道，进入国际星际战舰母港准备出击。</p >
+            
+            <p>易元帅开着《幻影号》进入一艘巨大的重型战斗空间站，空间站印着三个大字——<span class="highlight">光明号</span>。“元帅，我们已经准备好了”智能AI助手小机灵说到。“很好，开始清点人数”“是!武器操控人员!应到1000人!实到1000人。机甲驾驶员!应到800人!实到800人。空天战机驾驶员!应到800人!实到800人……”</p >
+            
+            <p>就在这时，几道绿色激光射中光明号空间站，顿时冒起火光。<span class="action">“敌袭!敌袭!做好战斗准备!做好战斗准备!这不是演习!这不是演习!”</span>易元帅顿时眉头一皱，用舰船通信喊到:<span class="dialogue">“所有人做好战斗准备!”</span>然后易元帅率领舰队驶出母港，正好遇见了外星巨型星舰和外星中型舰队<span class="dialogue">“地球人，你们好啊，听说你们在找我，怎么，我不请自来了，咋不欢迎一下我？”</span>外星人在全体人员的脑海里说到<span class="dialogue">“哟，谁说我不欢迎，这不就来了嘛”</span>易元帅同样以脑电波回敬到。两方火药味十足。</p >
+            
+            <p>其他母港中，俄罗斯舰队遇到了外星重型舰队，双方一见面就开打。而美国这边则遇到了外星中大型舰队，打的有来有回。至于法国和英国嘛……连个中小型外星舰队都打不过……</p >
+            
+            <p>地球上，轨道炮也开始火力输出，只见几百道蓝色激光同时射向不同方位的外星舰队，却只是对外星舰船造成了一些小伤口。而地面上的核弹也迅速升空，几万枚核弹直接射向外星舰队，同时其他的洲际导弹也全部发射，甚至连氢弹都发射了出去，随着几百万道火花爆炸，众人却惊呆了，因为这些武器打在外星舰队上一点效果都没有，烟雾完全散去，露出了一个绿色防护盾<span class="dialogue">“好了，我也不想陪你们玩了”</span>帝瓦尔冷笑一声，下一刻，一道巨型绿色光柱在外星巨型星舰的炮口凝聚。<span class="action">“不好!”</span>易元帅本能的察觉到了危机，刚想让光明号空间站开启护盾挡住攻击却为时已晚，随着绿色光束射中地球，下一刻地球大陆顿时被轰碎，而地球上的人们则绝望地看着危险越来越近。</p >
+            
+            <p>联合国大楼迅速对全球人民和各国舰队下达一个沉痛的命令:<span class="dialogue">“立刻带上所有人民撤离地球，能多救一个是一个!我们彻底输了!”</span>易元帅听到这个消息顿时一顿，眼泪啪嗒啪嗒的滴下来，坚持了这么久，外星人一击就粉碎了我们的希望，人类和外星人的科技水平，相差这么大吗!易元帅看了看破碎的地球，含泪命令到:<span class="dialogue">“还愣着干什么，执行命令!空间站和重型中型星舰去救人，其余的轻型星舰，你们应该知道要干什么吧……”</span>舰队里的所有人都沉默了，其他国家的舰队也沉默了，他们没有说话，而是执行着各自的任务……</p >
+            
+            <p>主力撤退了，五国的所有轻型星舰围在一起，准备最后的抵抗……各舰的指挥官大吼道:<span class="dialogue">“冲啊！为我们的地球报仇!”</span>其余舰船人员也吼道:<span class="dialogue">“该死的外星人!来啊，同归于尽吧!”</span>所有轻型星舰发动自杀式攻击，为主力救援人员争取时间……</p >
+            
+            <p>人民已经救完了，所有主力舰队开始朝太阳系外飞行，寻找新的家园……看着后面冒起火光的地球和发动攻击的轻型星舰群，所有舰员都伤心极了，这时，一个小女孩问道:<span class="dialogue">“爸爸，我不要走，我不想离开地球。”</span>看到这一幕，易元帅拍了拍小女孩的肩膀，哽咽的说到:<span class="dialogue">“叔叔答应你，以后，我们会打跑这些外星人，重回家园!”</span>小女孩眼前一亮<span class="dialogue">“真的吗？舰长叔叔，你不要骗我哦，嗯，拉勾上吊一百年不许变”</span>易元帅看着小女孩，又看了看冒着火光的地球，捏紧拳头说到:<span class="dialogue">“帝瓦尔，你等着，总有一天，我们会杀回来的!一定!”</span></p >
+            
+            <p>舰队逐渐驶出太阳系，开始寻找新家园的征程……</p >
+        </article>
+        
+        <div class="author">著：功臣号（448658208）</div>
+        
+        <footer>
+            <p>© 2023 跨星之舰 | 科幻小说阅读平台</p >
+        </footer>
+    </div>
+
+    <script>
+        // 字体大小控制
+        const content = document.getElementById('novelContent');
+        const fontSmaller = document.getElementById('fontSmaller');
+        const fontReset = document.getElementById('fontReset');
+        const fontLarger = document.getElementById('fontLarger');
+        
+        let fontSize = 1.15; // 默认字体大小（rem）
+        
+        fontSmaller.addEventListener('click', () => {
+            if (fontSize > 0.8) {
+                fontSize -= 0.1;
+                content.style.fontSize = `${fontSize}rem`;
+            }
+        });
+        
+        fontReset.addEventListener('click', () => {
+            fontSize = 1.15;
+            content.style.fontSize = `${fontSize}rem`;
+        });
+        
+        fontLarger.addEventListener('click', () => {
+            if (fontSize < 1.8) {
+                fontSize += 0.1;
+                content.style.fontSize = `${fontSize}rem`;
+            }
+        });
+        
+        // 阅读进度条
+        const progressBar = document.getElementById('progressBar');
+        
+        window.addEventListener('scroll', () => {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const progress = (scrollTop / (documentHeight - windowHeight)) * 100;
+            progressBar.style.width = `${progress}%`;
+        });
+        
+        // 章节导航（示例功能）
+        document.getElementById('prevChapter').addEventListener('click', () => {
+            alert('正在跳转到第一章');
+        });
+        
+        document.getElementById('nextChapter').addEventListener('click', () => {
+            alert('正在跳转到第三章');
+        });
+    </script>
+</body>
+</html>
